@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShieldVPN — быстрый VPN без рекламы и слежки</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--bg:#020617;
+--card:#0B1120;
+--primary:#2563EB;
+--accent:#22C55E;
+--text:#F9FAFB;
+--text2:#9CA3AF;
+--danger:#EF4444;
+--radius:16px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{color:var(--primary);text-decoration:none;}
+.container{max-width:1140px;margin:0 auto;padding:0 20px;}
+.btn{display:inline-block;padding:14px 32px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;border:none;transition:all .3s;}
+.btn-primary{background:var(--accent);color:#000;}
+.btn-primary:hover{background:#16a34a;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--text);border:2px solid var(--primary);}
+.btn-outline:hover{background:var(--primary);color:#fff;}
+
+/* NAV */
+nav{padding:20px 0;position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(2,6,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);}
+nav .container{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--text);}
+.logo svg{width:32px;height:32px;}
+nav ul{display:flex;list-style:none;gap:28px;}
+nav ul a{color:var(--text2);font-size:15px;transition:color .2s;}
+nav ul a:hover{color:var(--text);}
+.nav-cta{background:var(--primary);color:#fff!important;padding:10px 22px;border-radius:10px;font-weight:600;}
+.burger{display:none;background:none;border:none;cursor:pointer;}
+.burger span{display:block;width:24px;height:2px;background:var(--text);margin:5px 0;transition:.3s;}
+/* HERO */
+.hero{padding:140px 0 80px;background:linear-gradient(135deg,var(--bg) 60%,#1e1b4b 100%);overflow:hidden;}
+.hero .container{display:flex;align-items:center;gap:60px;}
+.hero-text{flex:1;}
+.hero-text .badge{display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(37,99,235,.15);color:var(--primary);font-size:13px;font-weight:600;margin-bottom:20px;}
+.hero-text h1{font-size:48px;line-height:1.15;margin-bottom:20px;}
+.hero-text h1 span{color:var(--accent);}
+.hero-text p{color:var(--text2);font-size:18px;margin-bottom:32px;max-width:520px;}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-sub{color:var(--text2);font-size:13px;margin-top:16px;}
+.hero-img{flex:1;display:flex;justify-content:center;}
+.phone-mock{width:280px;height:560px;border-radius:36px;background:linear-gradient(180deg,#0f172a,#020617);border:2px solid rgba(37,99,235,.3);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 0 80px rgba(37,99,235,.15);}
+.phone-mock .status{color:var(--accent);font-size:14px;font-weight:600;margin-bottom:8px;}
+.phone-mock .shield-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#16a34a);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:16px;box-shadow:0 0 40px rgba(34,197,94,.3);}
+.phone-mock .connect-btn{padding:12px 40px;background:var(--accent);color:#000;border-radius:30px;font-weight:700;font-size:15px;}
+.phone-mock .server{color:var(--text2);font-size:12px;margin-top:16px;}
+/* SECTIONS */
+section{padding:80px 0;}
+.section-title{font-size:36px;font-weight:700;text-align:center;margin-bottom:16px;}
+.section-sub{color:var(--text2);text-align:center;font-size:17px;margin-bottom:48px;max-width:600px;margin-left:auto;margin-right:auto;}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;}
+.feature-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:32px;transition:transform .3s,border-color .3s;}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--primary);}
+.feature-card .icon{width:48px;height:48px;border-radius:12px;background:rgba(37,99,235,.12);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;}
+.feature-card h3{font-size:18px;margin-bottom:8px;}
+.feature-card p{color:var(--text2);font-size:14px;}
+
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.step{text-align:center;padding:32px;}
+.step-num{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;margin:0 auto 20px;}
+.step h3{font-size:18px;margin-bottom:10px;}
+.step p{color:var(--text2);font-size:14px;}
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.price-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:36px;text-align:center;transition:transform .3s,border-color .3s;}
+.price-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+.price-card.popular{border-color:var(--accent);position:relative;}
+.price-card.popular::before{content:'Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700;}
+.price-card h3{font-size:22px;margin-bottom:8px;}
+.price-card .price{font-size:40px;font-weight:700;margin:16px 0;}
+.price-card .price small{font-size:16px;color:var(--text2);}
+.price-card .desc{color:var(--text2);font-size:14px;margin-bottom:24px;}
+.price-card .btn{width:100%;}
+
+/* TRUST */
+.trust{background:var(--card);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);}
+.trust-items{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:32px;}
+.trust-item{display:flex;align-items:flex-start;gap:12px;max-width:400px;}
+.trust-item .check{color:var(--accent);font-size:20px;flex-shrink:0;}
+.trust-item p{color:var(--text2);font-size:15px;}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.08);}
+.faq-q{padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;}
+.faq-q::after{content:'+';font-size:24px;color:var(--primary);transition:transform .3s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a p{padding:0 0 20px;color:var(--text2);font-size:15px;line-height:1.7;}
+/* DOWNLOAD */
+.download{background:linear-gradient(135deg,#0f172a,#1e1b4b);text-align:center;}
+.download .btn{font-size:18px;padding:18px 48px;}
+.download-info{list-style:none;margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+.download-info li{color:var(--text2);font-size:14px;}
+.download-info li::before{content:'\2713 ';color:var(--accent);}
+
+/* FOOTER */
+footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.06);text-align:center;}
+footer p{color:var(--text2);font-size:14px;}
+footer a{color:var(--primary);}
+
+/* MOBILE */
+@media(max-width:768px){
+nav ul{display:none;}
+.burger{display:block;}
+nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:20px;gap:16px;border-bottom:1px solid rgba(255,255,255,.06);}
+.hero .container{flex-direction:column;text-align:center;}
+.hero-text h1{font-size:32px;}
+.hero-text p{margin:0 auto 32px;}
+.hero-buttons{justify-content:center;}
+.hero-img{order:-1;}
+.phone-mock{width:220px;height:440px;}
+.steps-grid{grid-template-columns:1fr;}
+.section-title{font-size:28px;}
+}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+<div class="container">
+<a href="#" class="logo">
+<svg viewBox="0 0 32 32" fill="none"><path d="M16 2L4 8v8c0 7.7 5.1 14.5 12 16 6.9-1.5 12-8.3 12-16V8L16 2z" stroke="#2563EB" stroke-width="2" fill="rgba(37,99,235,0.1)"/><path d="M12 16l3 3 5-6" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ShieldVPN</a>
+<ul>
+<li><a href="#features">Преимущества</a></li>
+<li><a href="#how">Как работает</a></li>
+<li><a href="#pricing">Тарифы</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#download" class="nav-cta">Скачать</a></li>
+</ul>
+<button class="burger" onclick="this.parentElement.parentElement.classList.toggle('open')"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="hero-text">
+<span class="badge">Новый VPN без рекламы</span>
+<h1>ShieldVPN — быстрый VPN <span>без рекламы и слежки</span></h1>
+<p>Доставай заблокированные сайты и сервисы, защити свой трафик в пару касаний. Никаких баннеров, логов и сложных настроек.</p>
+<div class="hero-buttons">
+<a href="#download" class="btn btn-primary">Скачать для Android (APK)</a>
+<a href="#how" class="btn btn-outline">Как работает ShieldVPN?</a>
+</div>
+<p class="hero-sub">Работает при жёстких блокировках и DPI.</p>
+</div>
+<div class="hero-img">
+<div class="phone-mock">
+<div class="status">&#128994; Вы под защитой</div>
+<div class="shield-icon">&#128737;</div>
+<div class="connect-btn">Отключить</div>
+<div class="server">Нидерланды — Premium 01</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURES -->
+<section id="features">
+<div class="container">
+<h2 class="section-title">Почему ShieldVPN лучше, чем обычный VPN?</h2>
+<div class="features-grid">
+<div class="feature-card">
+<div class="icon">&#128683;</div>
+<h3>Без рекламы и слежки</h3>
+<p>Никаких баннеров в приложении и перепродажи твоей истории посещений.</p>
+</div>
+<div class="feature-card">
+<div class="icon">&#128274;</div>
+<h3>Работает при жёстких блокировках</h3>
+<p>Современные протоколы обхода блокировок помогают держать соединение даже при цензуре.</p>
+</div>
+<div class="feature-card">
+<div class="icon">&#9889;</div>
+<h3>Скорость для видео и игр</h3>
+<p>Стриминги, YouTube и игры работают без постоянных подвисаний.</p>
+</div>
+<div class="feature-card">
+<div class="icon">&#128172;</div>
+<h3>Поддержка на русском</h3>
+<p>Быстрая помощь через Telegram, если что-то пошло не так.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+<div class="container">
+<h2 class="section-title">Подключиться к ShieldVPN — дело трёх шагов</h2>
+<div class="steps-grid">
+<div class="step">
+<div class="step-num">1</div>
+<h3>Скачай и установи</h3>
+<p>Скачай APK-файл на телефон и установи ShieldVPN.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h3>Нажми «Подключить»</h3>
+<p>Открой приложение, выбери сервер и включи защиту одним касанием.</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h3>Пользуйся без ограничений</h3>
+<p>Сайты, сервисы и приложения перестанут упираться в блокировки.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- PRICING -->
+<section id="pricing">
+<div class="container">
+<h2 class="section-title">Простые тарифы без мелкого шрифта</h2>
+<p class="section-sub">Выбери подходящий план и пользуйся интернетом без ограничений.</p>
+<div class="pricing-grid">
+<div class="price-card">
+<h3>Месяц</h3>
+<div class="price">299 &#8381;<small>/мес</small></div>
+<p class="desc">30 дней доступа. Чтобы попробовать сервис.</p>
+<a href="#" class="btn btn-outline">Выбрать тариф</a>
+</div>
+<div class="price-card popular">
+<h3>3 месяца</h3>
+<div class="price">699 &#8381;<small>/3 мес</small></div>
+<p class="desc">90 дней со скидкой. Для регулярного использования.</p>
+<a href="#" class="btn btn-primary">Выбрать тариф</a>
+</div>
+<div class="price-card">
+<h3>Год</h3>
+<div class="price">1 990 &#8381;<small>/год</small></div>
+<p class="desc">365 дней с максимальной выгодой.</p>
+<a href="#" class="btn btn-outline">Выбрать тариф</a>
+</div>
+</div>
+</div>
+</section>
+<!-- TRUST -->
+<section class="trust">
+<div class="container">
+<h2 class="section-title">Почему нам можно доверять</h2>
+<p class="section-sub">ShieldVPN не хранит логи активности пользователей и не продаёт данные третьим лицам.</p>
+<div class="trust-items">
+<div class="trust-item"><span class="check">&#10003;</span><p>Используем проверенные протоколы шифрования.</p></div>
+<div class="trust-item"><span class="check">&#10003;</span><p>Не встраиваем трекеры рекламы в приложение.</p></div>
+<div class="trust-item"><span class="check">&#10003;</span><p>Не сохраняем историю посещений и DNS-запросы.</p></div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<h2 class="section-title">Частые вопросы</h2>
+<div class="faq-list">
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли пользоваться ShieldVPN бесплатно?</div>
+<div class="faq-a"><p>Мы предоставляем пробный период, чтобы вы могли оценить качество сервиса. Подробности уточняйте в поддержке.</p></div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Какие данные вы собираете?</div>
+<div class="faq-a"><p>Мы не сохраняем историю посещений, DNS-запросы и содержимое трафика. Собираем только минимум технических данных для работы сервиса.</p></div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Будет ли падать скорость?</div>
+<div class="faq-a"><p>Как и любой VPN, ShieldVPN добавляет небольшой оверхед, но мы оптимизируем сервера под комфортную скорость.</p></div>
+</div>
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли смотреть YouTube и стриминги?</div>
+<div class="faq-a"><p>Да, при выборе подходящего сервера. Учитывайте, что доступность зависит от сервиса и геолокации.</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- DOWNLOAD -->
+<section id="download" class="download">
+<div class="container">
+<h2 class="section-title">Скачай ShieldVPN для Android</h2>
+<p class="section-sub">Один файл, никакой рекламы, никаких сторонних установщиков.</p>
+<a href="#" class="btn btn-primary">Скачать APK (universal)</a>
+<ul class="download-info">
+<li>Поддерживаем Android 8.0+</li>
+<li>Без рекламы и сторонних установщиков</li>
+</ul>
+<p style="margin-top:24px;"><a href="download.html" style="color:var(--primary);">Подробная инструкция по установке &rarr;</a></p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<p>&copy; 2026 ShieldVPN. Все права защищены. | <a href="#">Политика конфиденциальности</a> | <a href="https://t.me/shieldvpn_support">Поддержка в Telegram</a></p>
+</div>
+</footer>
+</body>
+</html>
